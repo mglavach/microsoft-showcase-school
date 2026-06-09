@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Westminster – Microsoft Showcase School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --forest:      #2c5234;
+      --gold:        #B9975B;
+      --cream:       #fdf8ef;
+      --sage:        #4a7c59;
+      --sky:         #4a90c4;
+      --light-gold:  #f5ead8;
+      --light-blue:  #e8f2f9;
+      --light-green: #eaf3ec;
+      --text:        #2c2c2c;
+      --muted:       #6b6b6b;
+      --gold-rgb:    185, 151, 91;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── HERO HEADER ─────────────────────────────── */
+    .hero {
+      background: var(--forest);
+      text-align: center;
+      padding: 60px 24px 50px;
+    }
+
+    .hero-logo {
+      display: block;
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: white;
+      padding: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Fallback shield when no image is present */
+    .logo-placeholder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+      font-size: 52px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(185,151,91,0.5);
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      color: white;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .hero-tagline {
+      margin-top: 22px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      color: rgba(255,255,255,0.88);
+      font-size: 1rem;
+      font-style: italic;
+      border-top: 1px solid rgba(185,151,91,0.35);
+      padding-top: 18px;
+    }
+
+    /* ── CONTENT WRAPPER ─────────────────────────── */
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── SECTION TITLE ──────────────────────────── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 52px 0 22px;
+    }
+
+    .section-title .num {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-title h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    /* ── CARD GRID ───────────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 26px 24px;
+      border: 1px solid rgba(44,82,52,0.1);
+      box-shadow: 0 2px 10px rgba(44,82,52,0.06);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .card ul li {
+      padding: 4px 0 4px 18px;
+      position: relative;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .card ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+
+    /* ── LEVEL CARDS (Staff Participation) ──────── */
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .level-card {
+      border-radius: 14px;
+      padding: 24px 22px;
+      border-left: 5px solid;
+    }
+
+    .level-card.entry  { background: var(--light-green); border-color: #4caf50; }
+    .level-card.growing { background: var(--light-gold);  border-color: var(--gold); }
+    .level-card.advanced { background: var(--light-blue);  border-color: var(--sky); }
+    .level-card.expert  { background: #f3eeff;             border-color: #7c4dbb; }
+
+    .level-card .level-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+    .entry  .level-dot { background: #4caf50; }
+    .growing .level-dot { background: var(--gold); }
+    .advanced .level-dot { background: var(--sky); }
+    .expert  .level-dot { background: #7c4dbb; }
+
+    .level-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .level-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .level-card ul li {
+      font-size: 0.88rem;
+      padding: 3px 0 3px 16px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .level-card ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* ── GROUP CARDS (What it means for each group) */
+    .groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .group-card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px 22px;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(44,82,52,0.07);
+    }
+
+    .group-card .group-icon {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      color: var(--forest);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--light-green);
+      border-radius: 10px;
+    }
+
+    .group-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    .group-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .group-card ul li {
+      font-size: 0.88rem;
+      padding: 3px 0 3px 18px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .group-card ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* ── TOOLS TABLE SECTION ─────────────────────── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .tool-category {
+      background: white;
+      border-radius: 14px;
+      padding: 22px 20px;
+      border: 1px solid rgba(44,82,52,0.1);
+      box-shadow: 0 2px 8px rgba(44,82,52,0.05);
+    }
+
+    .tool-category .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tool-category .cat-icon {
+      font-size: 1.1rem;
+      color: white;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--forest);
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .tool-category h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .tool-category ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tool-category ul li {
+      font-size: 0.88rem;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--light-green);
+      color: var(--text);
+    }
+
+    .tool-category ul li:last-child { border-bottom: none; }
+
+    .tool-name {
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    /* ── GRADE BAND TABLE ────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(44,82,52,0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: white;
+    }
+
+    thead {
+      background: var(--forest);
+      color: white;
+    }
+
+    thead th {
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(even) { background: var(--light-green); }
+    tbody tr:nth-child(odd)  { background: white; }
+
+    tbody td {
+      padding: 14px 16px;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(44,82,52,0.08);
+    }
+
+    .band-label {
+      font-weight: 700;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .tool-pill {
+      display: inline-block;
+      background: var(--light-gold);
+      color: var(--forest);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin: 2px 3px 2px 0;
+      border: 1px solid rgba(185,151,91,0.3);
+    }
+
+    .focus-tag {
+      display: inline-block;
+      background: var(--light-green);
+      color: var(--forest);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin: 2px 3px 2px 0;
+      border: 1px solid rgba(74,124,89,0.3);
+    }
+
+    /* ── CALLOUT BOX ─────────────────────────────── */
+    .callout {
+      background: var(--forest);
+      color: white;
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-top: 52px;
+      text-align: center;
+    }
+
+    .callout .callout-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .callout blockquote {
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.6;
+      color: white;
+      max-width: 780px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    /* ── SCALE BAR (cross-grade tools) ──────────── */
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .scale-row {
+      background: white;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border: 1px solid rgba(44,82,52,0.1);
+    }
+
+    .scale-tool {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--forest);
+      min-width: 120px;
+    }
+
+    .scale-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ── SUMMARY STRIP ───────────────────────────── */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .strip-item {
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .strip-item:nth-child(1) { background: var(--light-green); }
+    .strip-item:nth-child(2) { background: var(--light-gold); }
+    .strip-item:nth-child(3) { background: var(--light-blue); }
+    .strip-item:nth-child(4) { background: #f3eeff; }
+
+    .strip-item .strip-grade {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .strip-item .strip-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .strip-item .strip-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── LEARNING PATHWAY ───────────────────────── */
+    .pathway-intro {
+      background: var(--light-green);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border-left: 5px solid var(--forest);
+    }
+
+    .pathway-intro i {
+      font-size: 1.4rem;
+      color: var(--forest);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .pathway-intro p {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .pathway-intro a {
+      color: var(--forest);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .pathway-intro a:hover { opacity: 0.75; }
+
+    /* Journey status track */
+    .journey-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(44,82,52,0.1);
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 700px) {
+      .journey-track { grid-template-columns: 1fr 1fr; }
+    }
+
+    .journey-step {
+      padding: 28px 20px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .journey-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .journey-step.member   { background: var(--light-green); }
+    .journey-step.explorer { background: #dceefb; }
+    .journey-step.expert   { background: var(--light-gold); }
+    .journey-step.fellow   { background: #2c5234; }
+
+    .journey-step .step-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .journey-step.member   .step-num,
+    .journey-step.explorer .step-num,
+    .journey-step.expert   .step-num { color: var(--muted); }
+    .journey-step.fellow   .step-num { color: rgba(255,255,255,0.6); }
+
+    .journey-step .step-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 1.2rem;
+    }
+
+    .journey-step.member   .step-icon { background: var(--forest);  color: white; }
+    .journey-step.explorer .step-icon { background: var(--sky);     color: white; }
+    .journey-step.expert   .step-icon { background: var(--gold);    color: white; }
+    .journey-step.fellow   .step-icon { background: rgba(255,255,255,0.2); color: white; }
+
+    .journey-step .step-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .journey-step.member   .step-title,
+    .journey-step.explorer .step-title,
+    .journey-step.expert   .step-title { color: var(--forest); }
+    .journey-step.fellow   .step-title { color: white; }
+
+    .journey-step .step-desc {
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .journey-step.member   .step-desc,
+    .journey-step.explorer .step-desc,
+    .journey-step.expert   .step-desc { color: var(--muted); }
+    .journey-step.fellow   .step-desc { color: rgba(255,255,255,0.75); }
+
+    /* Learning resources grid */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .resource-card {
+      background: white;
+      border-radius: 14px;
+      padding: 22px 20px;
+      border: 1px solid rgba(44,82,52,0.1);
+      box-shadow: 0 2px 8px rgba(44,82,52,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resource-card .rc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--light-green);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .resource-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin: 0;
+    }
+
+    .resource-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+      flex: 1;
+    }
+
+    .resource-card .rc-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--light-gold);
+      color: var(--forest);
+      align-self: flex-start;
+    }
+
+    /* ── TABBED PANEL ───────────────────────────── */
+    .tab-section {
+      margin-top: 48px;
+      margin-bottom: 8px;
+    }
+
+    .tab-section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tab-section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .tab-section-header .section-bar {
+      flex: 1;
+      height: 2px;
+      background: var(--light-green);
+      border-radius: 2px;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--light-green);
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: none;
+      border: none;
+      padding: 10px 24px 12px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      border-radius: 6px 6px 0 0;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--forest);
+      background: var(--light-green);
+    }
+
+    .tab-btn.active {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+      background: var(--light-green);
+    }
+
+    .tab-btn i {
+      font-size: 0.85rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ── AWARD STRIP ────────────────────────────── */
+    .award-strip {
+      background: white;
+      border-bottom: 3px solid var(--gold);
+      text-align: center;
+      padding: 18px 24px 16px;
+    }
+
+    .award-strip .award-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .award-strip img {
+      max-width: 900px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--forest);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.82rem;
+    }
+
+    footer strong { color: white; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 44px 16px 36px; }
+      .page-wrap { padding: 0 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HERO HEADER
+════════════════════════════════════════════════ -->
+<header class="hero">
+  <img class="hero-logo" src="WCS academic logo.png" alt="Westminster Christian School Academic Logo" />
+
+  <h1>MICROSOFT <span>SHOWCASE SCHOOL</span></h1>
+  <p class="hero-sub">Westminster Christian School &nbsp;·&nbsp; PK–12</p>
+  <div class="hero-badge">Globally Recognized</div>
+
+  <p class="hero-tagline">
+    A globally recognized community of schools using innovation, collaboration, and technology
+    to prepare students for a future that hasn't been created yet.
+  </p>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     AWARD STRIP
+════════════════════════════════════════════════ -->
+<div class="award-strip">
+  <div class="award-label">Microsoft Showcase School Since 2017</div>
+  <img
+    src="https://bbk12e1-cdn.myschoolcdn.com/701/photo/orig_photo1307022_11202206.jpg"
+    alt="Westminster Christian School Microsoft Showcase Schools badges 2017 through 2025-2026"
+  />
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE BODY
+════════════════════════════════════════════════ -->
+<main class="page-wrap">
+
+  <!-- ── 1-3. BEING A SHOWCASE SCHOOL (TABBED) ─── -->
+  <div class="tab-section">
+    <div class="tab-section-header">
+      <h2>BEING A SHOWCASE SCHOOL</h2>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-what" onclick="switchTab(event,'panel-what')">
+        <i class="fa-solid fa-circle-info"></i> What
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-why" onclick="switchTab(event,'panel-why')">
+        <i class="fa-solid fa-lightbulb"></i> Why
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-how" onclick="switchTab(event,'panel-how')">
+        <i class="fa-solid fa-gears"></i> How
+      </button>
+    </div>
+
+    <!-- WHAT -->
+    <div id="panel-what" class="tab-panel active" role="tabpanel">
+      <div class="card-grid">
+        <div class="card">
+          <h3>Global Recognition</h3>
+          <ul>
+            <li>Globally recognized designation for schools leading in innovation</li>
+            <li>Digital transformation and AI integration at the forefront</li>
+            <li>Part of a worldwide network of pioneering schools</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Recognized For</h3>
+          <ul>
+            <li>Innovative instructional practices</li>
+            <li>Effective use of Microsoft tools across PK–12</li>
+            <li>Commitment to future-ready skills and AI literacy</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Focused On</h3>
+          <ul>
+            <li>Transforming teaching and learning, not just using tech</li>
+            <li>Building a culture of innovation and collaboration</li>
+            <li>Connecting students to real-world digital skills</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY -->
+    <div id="panel-why" class="tab-panel" role="tabpanel">
+      <div class="card-grid">
+        <div class="card">
+          <h3>For Our School</h3>
+          <ul>
+            <li>Positions Westminster as a leader in educational innovation</li>
+            <li>Builds a culture of innovation, not just technology use</li>
+            <li>Provides access to exclusive Microsoft resources and training</li>
+            <li>Enables global collaboration with other innovative schools</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>For Our Students</h3>
+          <ul>
+            <li>Prepares students for a rapidly changing future</li>
+            <li>AI fluency and digital workforce readiness</li>
+            <li>Deeper engagement and improved achievement</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>For Our Staff</h3>
+          <ul>
+            <li>Strengthens and elevates teaching practices</li>
+            <li>Professional development at every level</li>
+            <li>Microsoft Elevate and innovation initiative access</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW -->
+    <div id="panel-how" class="tab-panel" role="tabpanel">
+      <div class="card-grid">
+        <div class="card">
+          <h3>Digital Transformation Journey</h3>
+          <ul>
+            <li>Build a shared vision for teaching + learning with Microsoft tools</li>
+            <li>Implement across classrooms, grade levels, and systems</li>
+            <li>Demonstrate measurable impact on students and staff</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Microsoft Support</h3>
+          <ul>
+            <li>Professional development resources</li>
+            <li>Community connection with global Showcase Schools</li>
+            <li>Access to AI and innovation initiatives (Microsoft Elevate)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>The Emphasis</h3>
+          <ul>
+            <li>Instructional change, not just tool adoption</li>
+            <li>Collaboration across staff, students, and leadership</li>
+            <li>An innovation mindset woven into school culture</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── 4. STAFF LEVELS ────────────────────────── -->
+  <div class="section-title">
+    <span class="num">4</span>
+    <h2>Staff Participation Levels</h2>
+  </div>
+
+  <div class="levels">
+    <div class="level-card entry">
+      <h3><span class="level-dot"></span>Entry Level</h3>
+      <ul>
+        <li>Use Microsoft Teams for communication</li>
+        <li>Use OneNote for lesson organization</li>
+        <li>Complete basic Microsoft Learn trainings</li>
+        <li>Participate in collaborative teaching practices</li>
+      </ul>
+    </div>
+    <div class="level-card growing">
+      <h3><span class="level-dot"></span>Growing Level</h3>
+      <ul>
+        <li>Integrate digital tools into instruction</li>
+        <li>Use Assignments in Teams and Immersive Reader</li>
+        <li>Share ideas with colleagues</li>
+        <li>Begin documenting impact on student learning</li>
+      </ul>
+    </div>
+    <div class="level-card advanced">
+      <h3><span class="level-dot"></span>Advanced Level</h3>
+      <ul>
+        <li>Design innovative, tech-enhanced learning experiences</li>
+        <li>Use AI tools (Copilot) and data insights</li>
+        <li>Lead small group trainings or model lessons</li>
+        <li>Collaborate beyond the school community</li>
+      </ul>
+    </div>
+    <div class="level-card expert">
+      <h3><span class="level-dot"></span>Expert / MIE Pathway</h3>
+      <ul>
+        <li>Apply to become a Microsoft Innovative Educator Expert</li>
+        <li>Mentor other teachers across the school</li>
+        <li>Present at conferences and lead professional development</li>
+        <li>Drive school-wide innovation initiatives</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ── 5. WHAT IT MEANS PER GROUP ────────────── -->
+  <div class="section-title">
+    <span class="num">5</span>
+    <h2>What It Means for Each Group</h2>
+  </div>
+
+  <div class="groups">
+    <div class="group-card">
+      <div class="group-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+      <h3>Teachers</h3>
+      <ul>
+        <li>Access to powerful tools and training</li>
+        <li>Opportunities for leadership and recognition</li>
+        <li>Support integrating AI and technology into instruction</li>
+      </ul>
+    </div>
+    <div class="group-card">
+      <div class="group-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <h3>Students</h3>
+      <ul>
+        <li>More engaging, personalized learning experiences</li>
+        <li>Digital literacy and collaboration skill development</li>
+        <li>Exposure to real-world tools used in modern careers</li>
+      </ul>
+    </div>
+    <div class="group-card">
+      <div class="group-icon"><i class="fa-solid fa-people-roof"></i></div>
+      <h3>Parents</h3>
+      <ul>
+        <li>Confidence their child receives future-focused education</li>
+        <li>Greater visibility into learning through Teams and portfolios</li>
+        <li>Students develop skills for college and the workforce</li>
+      </ul>
+    </div>
+    <div class="group-card">
+      <div class="group-icon"><i class="fa-solid fa-briefcase"></i></div>
+      <h3>Administration</h3>
+      <ul>
+        <li>Framework for school-wide innovation and productivity</li>
+        <li>Improved communication and data-informed decisions</li>
+        <li>Opportunity to network with global education leaders</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ── 6. MAIN TOOLS ──────────────────────────── -->
+  <div class="section-title">
+    <span class="num">6</span>
+    <h2>Main Microsoft Tools Available</h2>
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-category">
+      <div class="cat-header">
+        <span class="cat-icon"><i class="fa-solid fa-book-open"></i></span>
+        <h3>Core Classroom Tools</h3>
+      </div>
+      <ul>
+        <li><span class="tool-name">Microsoft Teams (Education)</span> – communication, assignments, class hub</li>
+        <li><span class="tool-name">OneNote Class Notebook</span> – digital notebooks and organization</li>
+        <li><span class="tool-name">Word / Excel / PowerPoint</span> – content creation and analysis</li>
+      </ul>
+    </div>
+    <div class="tool-category">
+      <div class="cat-header">
+        <span class="cat-icon"><i class="fa-solid fa-brain"></i></span>
+        <h3>Learning &amp; Accessibility</h3>
+      </div>
+      <ul>
+        <li><span class="tool-name">Immersive Reader</span> – supports diverse learners</li>
+        <li><span class="tool-name">Reading Progress</span> – literacy and fluency development</li>
+        <li><span class="tool-name">Learning Accelerators</span> – skill-building at every level</li>
+        <li><span class="tool-name">Translator</span> – multilingual learning support</li>
+      </ul>
+    </div>
+    <div class="tool-category">
+      <div class="cat-header">
+        <span class="cat-icon"><i class="fa-solid fa-photo-film"></i></span>
+        <h3>Engagement &amp; Creativity</h3>
+      </div>
+      <ul>
+        <li><span class="tool-name">Flip</span> – video discussion and student voice</li>
+        <li><span class="tool-name">Minecraft Education</span> – creative, immersive learning</li>
+        <li><span class="tool-name">Sway</span> – storytelling and presentations</li>
+      </ul>
+    </div>
+    <div class="tool-category">
+      <div class="cat-header">
+        <span class="cat-icon"><i class="fa-solid fa-robot"></i></span>
+        <h3>AI &amp; Future-Focused</h3>
+      </div>
+      <ul>
+        <li><span class="tool-name">Microsoft Copilot (AI)</span> – lesson planning, feedback, ideation</li>
+        <li><span class="tool-name">Insights / Analytics</span> – track engagement and progress</li>
+      </ul>
+    </div>
+    <div class="tool-category">
+      <div class="cat-header">
+        <span class="cat-icon"><i class="fa-solid fa-school"></i></span>
+        <h3>Schoolwide Tools</h3>
+      </div>
+      <ul>
+        <li><span class="tool-name">Teams for Staff &amp; PLCs</span> – staff collaboration</li>
+        <li><span class="tool-name">SharePoint</span> – document management and intranet</li>
+        <li><span class="tool-name">Forms</span> – surveys and assessments</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ── 7. GRADE BAND TABLE ────────────────────── -->
+  <div class="section-title">
+    <span class="num">7</span>
+    <h2>Microsoft Tools by Grade Band (PK–12)</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Grade Band</th>
+          <th>Core Tools</th>
+          <th>What It Looks Like</th>
+          <th>Teacher Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="band-label">Pre-K – K</td>
+          <td>
+            <span class="tool-pill">OneNote (teacher-led)</span>
+            <span class="tool-pill">Flip (guided)</span>
+            <span class="tool-pill">Immersive Reader</span>
+          </td>
+          <td>Teacher projects content; students record short video responses; read-aloud support; digital portfolios managed by teacher</td>
+          <td>
+            <span class="focus-tag">Language Development</span>
+            <span class="focus-tag">Visual + Auditory Learning</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="band-label">1st – 2nd</td>
+          <td>
+            <span class="tool-pill">OneNote</span>
+            <span class="tool-pill">Flip</span>
+            <span class="tool-pill">Immersive Reader</span>
+            <span class="tool-pill">Teams (light)</span>
+          </td>
+          <td>Students record reading or responses; beginning typing and drawing in OneNote; teachers assign simple tasks digitally; translation support</td>
+          <td>
+            <span class="focus-tag">Foundational Digital Skills</span>
+            <span class="focus-tag">Differentiation</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="band-label">3rd – 5th</td>
+          <td>
+            <span class="tool-pill">Teams</span>
+            <span class="tool-pill">OneNote Class Notebook</span>
+            <span class="tool-pill">Word / PowerPoint</span>
+            <span class="tool-pill">Flip</span>
+            <span class="tool-pill">Forms</span>
+          </td>
+          <td>Assignments submitted in Teams; students write, create slides, collaborate; quizzes with Forms; video reflections with Flip</td>
+          <td>
+            <span class="focus-tag">Organization + Workflow</span>
+            <span class="focus-tag">Collaboration Skills</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="band-label">6th – 8th</td>
+          <td>
+            <span class="tool-pill">Teams (full)</span>
+            <span class="tool-pill">OneNote</span>
+            <span class="tool-pill">Word / Excel / PPT</span>
+            <span class="tool-pill">Forms</span>
+            <span class="tool-pill">Reading Progress</span>
+          </td>
+          <td>Full digital classroom workflow; group projects in Teams; data analysis with Excel; reading fluency tracking; peer collaboration</td>
+          <td>
+            <span class="focus-tag">Independence</span>
+            <span class="focus-tag">Academic Skill Building</span>
+            <span class="focus-tag">Data Use</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="band-label">9th – 12th</td>
+          <td>
+            <span class="tool-pill">Teams (advanced)</span>
+            <span class="tool-pill">Full Office Suite</span>
+            <span class="tool-pill">Copilot (AI)</span>
+            <span class="tool-pill">Forms</span>
+            <span class="tool-pill">Power BI (intro)</span>
+            <span class="tool-pill">Stream</span>
+          </td>
+          <td>Research, writing, presentations; AI-supported brainstorming and editing; advanced collaboration; intro data dashboards; multimedia creation</td>
+          <td>
+            <span class="focus-tag">College &amp; Career Readiness</span>
+            <span class="focus-tag">Critical Thinking with AI</span>
+            <span class="focus-tag">Professional Workflows</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary strip -->
+  <div class="summary-strip">
+    <div class="strip-item">
+      <div class="strip-grade">PK – 2nd</div>
+      <div class="strip-label">Exposure + Expression</div>
+      <div class="strip-desc">Listen, speak, explore</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-grade">3rd – 5th</div>
+      <div class="strip-label">Structure + Creation</div>
+      <div class="strip-desc">Write, submit, collaborate</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-grade">6th – 8th</div>
+      <div class="strip-label">Independence + Organization</div>
+      <div class="strip-desc">Manage, analyze, improve</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-grade">9th – 12th</div>
+      <div class="strip-label">Mastery + Real-World</div>
+      <div class="strip-desc">Create, evaluate, innovate</div>
+    </div>
+  </div>
+
+  <!-- Cross-grade tools -->
+  <h3 style="margin: 32px 0 16px; color: var(--forest); font-size: 1rem; font-weight: 700;">Cross-Grade Tools (Used at Every Level, Differently)</h3>
+  <div class="scale-grid">
+    <div class="scale-row">
+      <span class="scale-tool">Teams</span>
+      <span class="scale-desc">Teacher-driven in PK → fully student-managed in high school</span>
+    </div>
+    <div class="scale-row">
+      <span class="scale-tool">OneNote</span>
+      <span class="scale-desc">Teacher display → student notebooks → full organization system</span>
+    </div>
+    <div class="scale-row">
+      <span class="scale-tool">Immersive Reader</span>
+      <span class="scale-desc">Read-aloud → fluency support → differentiation and accessibility</span>
+    </div>
+    <div class="scale-row">
+      <span class="scale-tool">Flip</span>
+      <span class="scale-desc">Simple video responses → academic discussions and reflections</span>
+    </div>
+    <div class="scale-row">
+      <span class="scale-tool">Forms</span>
+      <span class="scale-desc">Quick checks → quizzes → surveys and data collection</span>
+    </div>
+    <div class="scale-row">
+      <span class="scale-tool">Copilot (AI)</span>
+      <span class="scale-desc">Teacher tool → guided student use → independent use in high school</span>
+    </div>
+  </div>
+
+
+  <!-- ── 8. LEARNING PATHWAY ──────────────────── -->
+  <div class="section-title">
+    <span class="num">8</span>
+    <h2>Start Your Journey: Microsoft Elevate for Educators</h2>
+  </div>
+
+  <div class="pathway-intro">
+    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    <p>
+      Microsoft Elevate for Educators is the home for educator professional learning, from foundational AI literacy
+      to expert-level certification. All staff can begin at any point and progress at their own pace.
+      Visit <a href="http://elevateforeducators.microsoft.com/" target="_blank" rel="noopener">elevateforeducators.microsoft.com</a> to get started.
+    </p>
+  </div>
+
+  <!-- Status journey -->
+  <div class="journey-track">
+    <div class="journey-step member">
+      <div class="step-num">Step 1</div>
+      <div class="step-icon"><i class="fa-solid fa-user"></i></div>
+      <div class="step-title">Member</div>
+      <div class="step-desc">Join the community. Access resources, events, and the Microsoft Educator Center.</div>
+    </div>
+    <div class="journey-step explorer">
+      <div class="step-num">Step 2</div>
+      <div class="step-icon"><i class="fa-solid fa-compass"></i></div>
+      <div class="step-title">Explorer</div>
+      <div class="step-desc">Complete foundational learning. Build AI literacy and integrate tools into your classroom.</div>
+    </div>
+    <div class="journey-step expert">
+      <div class="step-num">Step 3</div>
+      <div class="step-icon"><i class="fa-solid fa-star"></i></div>
+      <div class="step-title">Expert</div>
+      <div class="step-desc">Lead innovation. Mentor colleagues, model lessons, and earn MIE Expert recognition.</div>
+    </div>
+    <div class="journey-step fellow">
+      <div class="step-num">Step 4</div>
+      <div class="step-icon"><i class="fa-solid fa-award"></i></div>
+      <div class="step-title">Fellow</div>
+      <div class="step-desc">Shape the future of education. Present globally and drive system-wide transformation.</div>
+    </div>
+  </div>
+
+  <!-- Learning resources -->
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-icon"><i class="fa-solid fa-certificate"></i></div>
+      <h3>AI Literacy for Educators Credential</h3>
+      <p>Co-created by ISTE+ASCD and Microsoft. Equips educators with knowledge and practices to navigate AI in education.</p>
+      <span class="rc-tag">Credential</span>
+    </div>
+    <div class="resource-card">
+      <div class="rc-icon"><i class="fa-solid fa-laptop-code"></i></div>
+      <h3>Microsoft Learn Educator Center</h3>
+      <p>Interactive lessons on AI and teaching tools with customizable pathways aligned to your individual goals.</p>
+      <span class="rc-tag">Self-Paced</span>
+    </div>
+    <div class="resource-card">
+      <div class="rc-icon"><i class="fa-solid fa-robot"></i></div>
+      <h3>AI Skills Navigator</h3>
+      <p>AI-powered recommendations help you choose the right learning path for your role and skill level.</p>
+      <span class="rc-tag">Personalized</span>
+    </div>
+    <div class="resource-card">
+      <div class="rc-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+      <h3>Unlock AI for Special Education</h3>
+      <p>Time-saving strategies, accessible materials creation, and family communication tools for special education professionals.</p>
+      <span class="rc-tag">Course</span>
+    </div>
+    <div class="resource-card">
+      <div class="rc-icon"><i class="fa-solid fa-cubes"></i></div>
+      <h3>Learn AI with Minecraft Education</h3>
+      <p>Hands-on AI learning for students, educators, and families through guided Minecraft AI Foundations modules.</p>
+      <span class="rc-tag">Gamified</span>
+    </div>
+    <div class="resource-card">
+      <div class="rc-icon"><i class="fa-solid fa-earth-americas"></i></div>
+      <h3>Global Training Partners</h3>
+      <p>Partner-delivered professional development programs and Microsoft Education Events curated for educators and leaders.</p>
+      <span class="rc-tag">Live Training</span>
+    </div>
+  </div>
+
+
+  <!-- ── CLOSING CALLOUT ────────────────────────── -->
+  <div class="callout">
+    <div class="callout-label">The Big Idea</div>
+    <blockquote>
+      "We don't use every tool at every level. We use the right tools at the right stage to build students
+      from guided users to independent, future-ready learners."
+    </blockquote>
+  </div>
+
+</main>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer>
+  <strong>Westminster Christian School</strong> &nbsp;·&nbsp; Microsoft Showcase School &nbsp;·&nbsp; PK–12
+</footer>
+
+<script>
+  function switchTab(e, panelId) {
+    const nav = e.currentTarget.closest('.tab-nav');
+    const section = e.currentTarget.closest('.tab-section');
+
+    nav.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-selected', 'false');
+    });
+
+    section.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.remove('active');
+    });
+
+    e.currentTarget.classList.add('active');
+    e.currentTarget.setAttribute('aria-selected', 'true');
+    section.querySelector('#' + panelId).classList.add('active');
+  }
+</script>
+</body>
+</html>

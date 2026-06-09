@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-Content \"c:\\\\Users\\\\mglavach\\\\OneDrive - Westminster Christian School\\\\Microsoft Showcase school\\\\microsoft-showcase-school\\\\index\" -Raw)",
+      "Bash(ls -la \"c:\\\\Users\\\\mglavach\\\\OneDrive - Westminster Christian School\\\\Microsoft Showcase school\\\\microsoft-showcase-school\\\\\")",
+      "Read(//c/Users/mglavach/OneDrive - Westminster Christian School/Microsoft Showcase school/**)",
+      "WebFetch(domain:elevateforeducators.microsoft.com)",
+      "WebFetch(domain:bbk12e1-cdn.myschoolcdn.com)"
+    ]
+  }
+}
