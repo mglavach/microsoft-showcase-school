@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Westminster – Microsoft Showcase School</title>
+  <title>Westminster - Microsoft Showcase School</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
@@ -426,6 +426,15 @@
       border: 1px solid rgba(74,124,89,0.3);
     }
 
+    /* ── BLUE CARD VARIANT ───────────────────────── */
+    .card-blue {
+      background: #0078d4;
+      border-color: #0078d4;
+    }
+    .card-blue h3 { color: white; }
+    .card-blue ul li { color: white; }
+    .card-blue ul li::before { color: rgba(255,255,255,0.7); }
+
     /* ── CALLOUT BOX ─────────────────────────────── */
     .callout {
       background: var(--forest);
@@ -525,7 +534,7 @@
       color: var(--muted);
     }
 
-    /* ── LEARNING PATHWAY ───────────────────────── */
+    /* ── professional Development ───────────────────────── */
     .pathway-intro {
       background: var(--light-green);
       border-radius: 14px;
@@ -591,6 +600,7 @@
     }
 
     .journey-step.member   { background: var(--light-green); }
+    .journey-step.learn    { background: #fff4e6; }
     .journey-step.explorer { background: #dceefb; }
     .journey-step.expert   { background: var(--light-gold); }
     .journey-step.fellow   { background: #2c5234; }
@@ -604,6 +614,7 @@
     }
 
     .journey-step.member   .step-num,
+    .journey-step.learn    .step-num,
     .journey-step.explorer .step-num,
     .journey-step.expert   .step-num { color: var(--muted); }
     .journey-step.fellow   .step-num { color: rgba(255,255,255,0.6); }
@@ -620,6 +631,7 @@
     }
 
     .journey-step.member   .step-icon { background: var(--forest);  color: white; }
+    .journey-step.learn    .step-icon { background: #f59e0b;     color: white; }
     .journey-step.explorer .step-icon { background: var(--sky);     color: white; }
     .journey-step.expert   .step-icon { background: var(--gold);    color: white; }
     .journey-step.fellow   .step-icon { background: rgba(255,255,255,0.2); color: white; }
@@ -631,6 +643,7 @@
     }
 
     .journey-step.member   .step-title,
+    .journey-step.learn    .step-title,
     .journey-step.explorer .step-title,
     .journey-step.expert   .step-title { color: var(--forest); }
     .journey-step.fellow   .step-title { color: white; }
@@ -641,9 +654,66 @@
     }
 
     .journey-step.member   .step-desc,
+    .journey-step.learn    .step-desc,
     .journey-step.explorer .step-desc,
     .journey-step.expert   .step-desc { color: var(--muted); }
     .journey-step.fellow   .step-desc { color: rgba(255,255,255,0.75); }
+
+    .step-required {
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .step-required .req-label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      opacity: 0.75;
+    }
+
+    .journey-step.member   .step-required,
+    .journey-step.learn    .step-required,
+    .journey-step.explorer .step-required,
+    .journey-step.expert   .step-required {
+      background: rgba(44,82,52,0.1);
+      color: var(--forest);
+      border-left: 3px solid var(--forest);
+    }
+
+    /* Contact card photo placeholder */
+    .contact-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--light-green);
+      border: 2px dashed var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: var(--sage);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .contact-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
 
     /* Learning resources grid */
     .resources-grid {
@@ -704,7 +774,7 @@
 
     /* ── TABBED PANEL ───────────────────────────── */
     .tab-section {
-      margin-top: 48px;
+      margin-top: 52px;
       margin-bottom: 8px;
     }
 
@@ -712,13 +782,14 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 0;
     }
 
     .tab-section-header h2 {
       font-size: 1.35rem;
       font-weight: 700;
       color: var(--forest);
+      margin-bottom: 16px;
     }
 
     .tab-section-header .section-bar {
@@ -730,38 +801,45 @@
 
     .tab-nav {
       display: flex;
-      gap: 6px;
-      border-bottom: 2px solid var(--light-green);
-      margin-bottom: 28px;
+      gap: 0;
+      border-bottom: 2px solid var(--forest);
+      margin-bottom: 0;
     }
 
     .tab-btn {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--muted);
-      background: none;
-      border: none;
-      padding: 10px 24px 12px;
+      color: rgba(255,255,255,0.8);
+      background: var(--forest);
+      border: 2px solid transparent;
+      border-bottom: none;
+      padding: 10px 26px;
       cursor: pointer;
-      border-bottom: 3px solid transparent;
       margin-bottom: -2px;
-      border-radius: 6px 6px 0 0;
-      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      border-radius: 8px 8px 0 0;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
       display: flex;
       align-items: center;
       gap: 8px;
+      position: relative;
+    }
+
+    .tab-btn + .tab-btn {
+      margin-left: 4px;
     }
 
     .tab-btn:hover {
-      color: var(--forest);
-      background: var(--light-green);
+      color: white;
+      background: var(--sage);
     }
 
     .tab-btn.active {
       color: var(--forest);
-      border-bottom-color: var(--forest);
-      background: var(--light-green);
+      background: var(--cream);
+      border-color: var(--forest);
+      border-bottom-color: var(--cream);
+      z-index: 1;
     }
 
     .tab-btn i {
@@ -774,6 +852,11 @@
 
     .tab-panel.active {
       display: block;
+      border: 2px solid var(--forest);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 28px 24px;
+      background: var(--cream);
     }
 
     /* ── AWARD STRIP ────────────────────────────── */
@@ -785,7 +868,7 @@
     }
 
     .award-strip .award-label {
-      font-size: 0.68rem;
+      font-size: 1rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -812,9 +895,44 @@
 
     footer strong { color: white; }
 
+    /* ── SECTION NAV ─────────────────────────────── */
+    .section-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--forest);
+      border-bottom: 3px solid var(--gold);
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .section-nav a {
+      display: inline-block;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .section-nav a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
     @media (max-width: 600px) {
       .hero { padding: 44px 16px 36px; }
       .page-wrap { padding: 0 16px 60px; }
+      .section-nav a { font-size: 0.65rem; padding: 10px 8px; }
     }
   </style>
 </head>
@@ -827,13 +945,6 @@
   <img class="hero-logo" src="WCS academic logo.png" alt="Westminster Christian School Academic Logo" />
 
   <h1>MICROSOFT <span>SHOWCASE SCHOOL</span></h1>
-  <p class="hero-sub">Westminster Christian School &nbsp;·&nbsp; PK–12</p>
-  <div class="hero-badge">Globally Recognized</div>
-
-  <p class="hero-tagline">
-    A globally recognized community of schools using innovation, collaboration, and technology
-    to prepare students for a future that hasn't been created yet.
-  </p>
 </header>
 
 <!-- ══════════════════════════════════════════════
@@ -845,8 +956,18 @@
     src="https://bbk12e1-cdn.myschoolcdn.com/701/photo/orig_photo1307022_11202206.jpg"
     alt="Westminster Christian School Microsoft Showcase Schools badges 2017 through 2025-2026"
   />
+  <p style="margin-top:18px; font-size:1rem; font-weight:600; font-style:italic; color:#0078d4; max-width:780px; margin-left:auto; margin-right:auto; line-height:1.6;">
+    A globally recognized community of schools using innovation, collaboration, and technology
+    to prepare students for a future that hasn't been created yet.
+  </p>
 </div>
 
+<!-- ── SECTION NAV ──────────────────────────────── -->
+<nav class="section-nav" aria-label="Page sections">
+  <a href="#showcase">About</a>
+  <a href="#for-students">For Our Students</a>
+  <a href="#learning-pathway">Professional Development</a>
+</nav>
 
 <!-- ══════════════════════════════════════════════
      PAGE BODY
@@ -854,506 +975,730 @@
 <main class="page-wrap">
 
   <!-- ── 1-3. BEING A SHOWCASE SCHOOL (TABBED) ─── -->
-  <div class="tab-section">
+  <div id="showcase" class="tab-section">
     <div class="tab-section-header">
       <h2>BEING A SHOWCASE SCHOOL</h2>
       <div class="section-bar"></div>
     </div>
 
     <div class="tab-nav" role="tablist">
-      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-what" onclick="switchTab(event,'panel-what')">
-        <i class="fa-solid fa-circle-info"></i> What
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-what" onclick="switchTab(event,'panel-what')" style="text-transform:uppercase; letter-spacing:0.06em;">
+        What It Means
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-why" onclick="switchTab(event,'panel-why')">
-        <i class="fa-solid fa-lightbulb"></i> Why
-      </button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-how" onclick="switchTab(event,'panel-how')">
-        <i class="fa-solid fa-gears"></i> How
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-why" onclick="switchTab(event,'panel-why')" style="text-transform:uppercase; letter-spacing:0.06em;">
+        Why We Do It
       </button>
     </div>
 
-    <!-- WHAT -->
+    <!-- WHAT IT MEANS -->
     <div id="panel-what" class="tab-panel active" role="tabpanel">
-      <div class="card-grid">
-        <div class="card">
+      <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+        <div class="card card-blue" style="flex:1; min-width:220px;">
           <h3>Global Recognition</h3>
           <ul>
             <li>Globally recognized designation for schools leading in innovation</li>
-            <li>Digital transformation and AI integration at the forefront</li>
             <li>Part of a worldwide network of pioneering schools</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Recognized For</h3>
-          <ul>
-            <li>Innovative instructional practices</li>
-            <li>Effective use of Microsoft tools across PK–12</li>
-            <li>Commitment to future-ready skills and AI literacy</li>
-          </ul>
+        <div style="display:flex; flex-direction:column; gap:52px; color:var(--forest); font-size:1.8rem; flex-shrink:0; align-self:center;">
+          <i class="fa-solid fa-circle-arrow-right"></i>
+          <i class="fa-solid fa-circle-arrow-right"></i>
         </div>
-        <div class="card">
-          <h3>Focused On</h3>
-          <ul>
-            <li>Transforming teaching and learning, not just using tech</li>
-            <li>Building a culture of innovation and collaboration</li>
-            <li>Connecting students to real-world digital skills</li>
-          </ul>
+        <div style="display:flex; flex-direction:column; gap:16px; flex:2; min-width:220px;">
+          <div class="card">
+            <h3>Recognized For</h3>
+            <ul>
+              <li>Innovative instructional practices</li>
+              <li>Effective use of Microsoft tools across PK-12</li>
+              <li>Commitment to future-ready skills and AI literacy</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Focused On</h3>
+            <ul>
+              <li>Transforming teaching and learning, not just using tech</li>
+              <li>Building a culture of innovation and collaboration</li>
+              <li>Connecting students to real-world digital skills</li>
+              <li>Digital transformation and AI integration at the forefront</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- WHY -->
+    <!-- WHY WE DO IT -->
     <div id="panel-why" class="tab-panel" role="tabpanel">
+      <p style="font-size:0.95rem; color:var(--text); line-height:1.7; margin-bottom:20px; font-style:italic; border-left:4px solid #0078d4; padding-left:16px;">
+        We do what we do because students are at the heart of Westminster's purpose, mission, and future. At Westminster, students are the reason, teachers are the guides, and our mission is the foundation.
+      </p>
+      <div class="card" style="width:100%; margin-bottom:24px;">
+        <h3>The Emphasis</h3>
+        <ul style="margin-top:8px;">
+          <li style="padding:6px 0 6px 18px;"><strong>Instructional change, not just tool adoption:</strong> Our foundation remains the same, rooted in Westminster's mission and identity. The tools may change, but the purpose does not.</li>
+          <li style="padding:6px 0 6px 18px;"><strong>Collaboration across the whole school:</strong> Faculty, staff, students, and leadership work together to implement meaningful practices across classrooms, grade levels, and systems.</li>
+          <li style="padding:6px 0 6px 18px;"><strong>Innovation woven into school culture:</strong> We are building a mindset where creativity, problem-solving, and responsible technology use become part of how we teach, learn, and grow.</li>
+          <li style="padding:6px 0 6px 18px;"><strong>A shared vision for teaching and learning:</strong> Microsoft tools help support a common framework for collaboration, communication, instruction, and student growth.</li>
+        </ul>
+      </div>
+      <div style="display:flex; gap:20px; align-items:flex-start;">
+        <!-- Left column: Students + Faculty/Staff -->
+        <div style="flex:3; display:flex; flex-direction:column; gap:20px;">
+          <div class="card">
+            <h3>For Our Students</h3>
+            <ul>
+              <li>Creates more engaging, personalized learning experiences that help students grow, participate, and show what they know in meaningful ways</li>
+              <li>Builds digital literacy, collaboration, communication, creativity, and problem-solving skills</li>
+              <li>Helps students learn how to use AI and technology thoughtfully, responsibly, and with integrity</li>
+              <li>Gives students exposure to real-world tools used in college, careers, and modern workplaces</li>
+              <li>Strengthens learning across classrooms and divisions through consistent, purposeful use of Microsoft tools</li>
+              <li>Supports age-appropriate access to technology, helping students grow from guided use to greater independence</li>
+              <li>Encourages students to create, collaborate, research, present, and reflect using tools that support deeper learning</li>
+              <li>Prepares students to be future-ready while remaining grounded in Westminster's mission and values</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>For Our Faculty and Staff</h3>
+            <ul>
+              <li>Supports the thoughtful integration of AI and technology into instruction</li>
+              <li>Strengthens and elevates teaching practices across classrooms and divisions</li>
+              <li>Provides professional development at every level</li>
+              <li>Connects educators with powerful tools, training, and support</li>
+              <li>Creates opportunities for collaboration, leadership, and recognition</li>
+              <li>Gives faculty and staff access to Microsoft Elevate and innovation initiatives</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Right column: Parents + Administration + School -->
+        <div style="flex:2; display:flex; flex-direction:column; gap:20px;">
+          <div class="card">
+            <h3>For Our Parents</h3>
+            <ul>
+              <li>Confidence their child receives future-focused education</li>
+              <li>Greater visibility into learning through Teams and portfolios</li>
+              <li>Students develop skills for college and the workforce</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>For Our Administration</h3>
+            <ul>
+              <li>Framework for school-wide innovation and productivity</li>
+              <li>Improved communication and data-informed decisions</li>
+              <li>Opportunity to network with global education leaders</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>For Our School</h3>
+            <ul>
+              <li>Positions Westminster as a leader in educational innovation</li>
+              <li>Builds a culture of innovation, not just technology use</li>
+              <li>Provides access to exclusive Microsoft resources and training</li>
+              <li>Enables global collaboration with other innovative schools</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div style="margin:20px 0; background:var(--light-blue); border-radius:14px; padding:22px 28px; border-left:5px solid #0078d4; display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap;">
+        <div style="font-size:2.4rem; font-weight:800; color:#0078d4; line-height:1; flex-shrink:0;">9 of 10</div>
+        <div>
+          <p style="font-size:0.95rem; font-weight:700; color:var(--forest); margin-bottom:4px;">Top universities worldwide run on Microsoft 365</p>
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.6;">Microsoft 365 Education reaches over 200 million students globally and is the platform of choice across leading US and international universities, compared to Google Classroom, which is primarily designed for K–12. Students who learn on Microsoft tools at Westminster are already fluent in the platform used by higher education and the modern workforce.</p>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(44,82,52,0.15); margin:24px 0 0; padding-top:20px;">
+        <div class="card" style="width:100%;">
+          <h3>The Support</h3>
+          <p style="font-size:0.9rem; color:var(--muted); line-height:1.6; margin:8px 0 14px;">As part of the Microsoft Showcase School journey, Westminster gains access to support, training, and connection through Microsoft's global education network.</p>
+          <ul>
+            <li>24/7 technical support from Microsoft, a leader in technology</li>
+            <li>Professional development resources for faculty and staff</li>
+            <li>Connection with a global community of Showcase Schools</li>
+            <li>Access to AI, innovation, and education initiatives such as Microsoft Elevate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── FOR OUR STUDENTS ─────────────────────────── -->
+  <div id="for-students" class="tab-section">
+    <div class="tab-section-header">
+      <h2>FOR OUR STUDENTS</h2>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-students-why" onclick="switchTab(event,'panel-students-why')" style="text-transform:uppercase; letter-spacing:0.06em;">
+        The Why
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-students-tools" onclick="switchTab(event,'panel-students-tools')" style="text-transform:uppercase; letter-spacing:0.06em;">
+        Student Tools and Access
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-students-levels" onclick="switchTab(event,'panel-students-levels')" style="text-transform:uppercase; letter-spacing:0.06em;">
+        Levels of Involvement
+      </button>
+    </div>
+
+    <!-- THE WHY -->
+    <div id="panel-students-why" class="tab-panel active" role="tabpanel">
+      <!-- INFOGRAPHIC -->
+      <div style="margin-top:36px; border-top:1px solid rgba(44,82,52,0.12); padding-top:28px;">
+        <div style="text-align:center; margin-bottom:20px;">
+          <p style="font-size:0.68rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px;">Purposeful Innovation in a Microsoft Showcase School</p>
+          <h3 style="font-size:1.25rem; font-weight:800; color:var(--forest); margin:0;">For Our Students</h3>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:stretch;">
+
+          <!-- Card 8: The Goal -->
+          <div style="background:white; border-radius:12px; padding:16px; border:1px solid rgba(44,82,52,0.1); border-left:4px solid var(--gold); box-shadow:0 2px 6px rgba(44,82,52,0.06);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <i class="fa-solid fa-bullseye" style="color:var(--gold); font-size:0.95rem;"></i>
+              <strong style="font-size:0.84rem; color:var(--forest); line-height:1.2;">The Goal</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.55; margin:0;">Not every student uses every tool all the time. The goal is for students to know how, when, and why to use technology in ways that strengthen learning, build responsibility, and reflect Westminster's mission.</p>
+          </div>
+
+          <!-- Card 1: Why It Matters -->
+          <div style="background:white; border-radius:12px; padding:16px; border:1px solid rgba(44,82,52,0.1); border-left:4px solid var(--sky); box-shadow:0 2px 6px rgba(44,82,52,0.06);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <i class="fa-solid fa-lightbulb" style="color:var(--sky); font-size:0.95rem;"></i>
+              <strong style="font-size:0.84rem; color:var(--forest); line-height:1.2;">Why It Matters</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.55; margin:0;">We want students to have the tools, guidance, and confidence to learn well, create responsibly, and prepare for the future with wisdom.</p>
+          </div>
+
+          <!-- Card 2: Connected Learning -->
+          <div style="background:white; border-radius:12px; padding:16px; border:1px solid rgba(44,82,52,0.1); border-left:4px solid var(--gold); box-shadow:0 2px 6px rgba(44,82,52,0.06);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <i class="fa-solid fa-circle-nodes" style="color:var(--gold); font-size:0.95rem;"></i>
+              <strong style="font-size:0.84rem; color:var(--forest); line-height:1.2;">Connected Learning</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.55; margin:0;">Microsoft tools help create a more connected student experience across classrooms, grade levels, and divisions.</p>
+          </div>
+
+          <!-- Card 7: Older Students -->
+          <div style="background:white; border-radius:12px; padding:16px; border:1px solid rgba(44,82,52,0.1); border-left:4px solid var(--sky); box-shadow:0 2px 6px rgba(44,82,52,0.06);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <i class="fa-solid fa-user-graduate" style="color:var(--sky); font-size:0.95rem;"></i>
+              <strong style="font-size:0.84rem; color:var(--forest); line-height:1.2;">Older Students</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.55; margin:0;">As students grow, they gain more independence using Microsoft Teams, Word, PowerPoint, OneNote, and other platforms for research, writing, collaboration, presentations, and projects.</p>
+          </div>
+
+          <!-- CENTER -->
+          <div style="background:var(--forest); border-radius:14px; padding:22px 16px; border:3px solid var(--gold); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;">
+            <i class="fa-solid fa-shield-halved" style="color:var(--gold); font-size:2rem;"></i>
+            <p style="color:white; font-size:0.82rem; font-weight:700; line-height:1.6; font-style:italic; margin:0;">Students are the reason we pursue purposeful innovation.</p>
+          </div>
+
+          <!-- Card 3: How Students Use Them -->
+          <div style="background:white; border-radius:12px; padding:16px; border:1px solid rgba(44,82,52,0.1); border-left:4px solid var(--gold); box-shadow:0 2px 6px rgba(44,82,52,0.06);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <i class="fa-solid fa-comments" style="color:var(--gold); font-size:0.95rem;"></i>
+              <strong style="font-size:0.84rem; color:var(--forest); line-height:1.2;">How Students Use Them</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.55; margin:0;">Students use these tools to organize learning, collaborate, communicate ideas, complete assignments, and receive feedback.</p>
+          </div>
+
+          <!-- Card 6: Younger Students -->
+          <div style="background:white; border-radius:12px; padding:16px; border:1px solid rgba(44,82,52,0.1); border-left:4px solid var(--gold); box-shadow:0 2px 6px rgba(44,82,52,0.06);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <i class="fa-solid fa-paintbrush" style="color:var(--gold); font-size:0.95rem;"></i>
+              <strong style="font-size:0.84rem; color:var(--forest); line-height:1.2;">Younger Students</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.55; margin:0;">Younger learners are introduced to foundational digital habits, creativity tools, and responsible technology use.</p>
+          </div>
+
+          <!-- Card 5: Age-Appropriate Access -->
+          <div style="background:white; border-radius:12px; padding:16px; border:1px solid rgba(44,82,52,0.1); border-left:4px solid var(--sky); box-shadow:0 2px 6px rgba(44,82,52,0.06);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <i class="fa-solid fa-chart-line" style="color:var(--sky); font-size:0.95rem;"></i>
+              <strong style="font-size:0.84rem; color:var(--forest); line-height:1.2;">Age-Appropriate Access</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.55; margin:0;">Student access and involvement grow in age-appropriate ways as they move through the grades.</p>
+          </div>
+
+          <!-- Card 4: Future-Ready Skills -->
+          <div style="background:white; border-radius:12px; padding:16px; border:1px solid rgba(44,82,52,0.1); border-left:4px solid var(--sky); box-shadow:0 2px 6px rgba(44,82,52,0.06);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <i class="fa-solid fa-rocket" style="color:var(--sky); font-size:0.95rem;"></i>
+              <strong style="font-size:0.84rem; color:var(--forest); line-height:1.2;">Future-Ready Skills</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); line-height:1.55; margin:0;">Students build digital literacy, collaboration, communication, creativity, and responsibility.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT TOOLS AND ACCESS -->
+    <div id="panel-students-tools" class="tab-panel" role="tabpanel">
+      <p style="font-size:0.95rem; color:var(--text); line-height:1.75; margin-bottom:22px;">
+        Students will use Microsoft tools in age-appropriate ways to support organization, collaboration, communication, research, and creative learning.
+      </p>
+      <div class="tools-grid">
+        <div class="tool-category">
+          <div class="cat-header">
+            <span class="cat-icon"><i class="fa-solid fa-book-open"></i></span>
+            <h3>Core Classroom Tools</h3>
+          </div>
+          <ul>
+            <li><span class="tool-name">Microsoft Teams (Education)</span> - communication, assignments, class hub</li>
+            <li><span class="tool-name">OneNote Class Notebook</span> - digital notebooks and organization</li>
+            <li><span class="tool-name">Word / Excel / PowerPoint</span> - content creation and analysis</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <div class="cat-header">
+            <span class="cat-icon"><i class="fa-solid fa-brain"></i></span>
+            <h3>Learning &amp; Accessibility</h3>
+          </div>
+          <ul>
+            <li><span class="tool-name">Immersive Reader</span> - supports diverse learners</li>
+            <li><span class="tool-name">Reading Progress</span> - literacy and fluency development</li>
+            <li><span class="tool-name"><a href="https://coach.microsoft.com/en-us" target="_blank">Reading Coach</a></span> - personalized, AI-powered reading practice for every student</li>
+            <li><span class="tool-name">Learning Accelerators</span> - skill-building at every level</li>
+            <li><span class="tool-name"><a href="https://learn.microsoft.com/en-us/training/modules/teach-information-literacy-search-coach-search-progress/" target="_blank">Search Coach</a></span> - Teach information literacy with Search Coach and Search Progress (Gr. 3-12)</li>
+            <li><span class="tool-name">Translator</span> - multilingual learning support</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <div class="cat-header">
+            <span class="cat-icon"><i class="fa-solid fa-photo-film"></i></span>
+            <h3>Engagement &amp; Creativity</h3>
+          </div>
+          <ul>
+            <li><span class="tool-name">Flip</span> - video discussion and student voice</li>
+            <li><span class="tool-name">Minecraft Education</span> - creative, immersive learning</li>
+            <li><span class="tool-name">Sway</span> - storytelling and presentations</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <div class="cat-header">
+            <span class="cat-icon"><i class="fa-solid fa-robot"></i></span>
+            <h3>AI &amp; Future-Focused</h3>
+          </div>
+          <ul>
+            <li><span class="tool-name">Microsoft Copilot (AI)</span> - lesson planning, feedback, ideation</li>
+            <li><span class="tool-name">Copilot - Teach Function</span> - interactive, step-by-step AI-guided teaching for students and staff</li>
+            <li><span class="tool-name">Insights / Analytics</span> - track engagement and progress</li>
+          </ul>
+        </div>
+        <div class="tool-category">
+          <div class="cat-header">
+            <span class="cat-icon"><i class="fa-solid fa-school"></i></span>
+            <h3>Schoolwide Tools</h3>
+          </div>
+          <ul>
+            <li><span class="tool-name">Teams for Staff &amp; PLCs</span> - staff collaboration</li>
+            <li><span class="tool-name">SharePoint</span> - document management and intranet</li>
+            <li><span class="tool-name">Forms</span> - surveys and assessments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVELS OF INVOLVEMENT -->
+    <div id="panel-students-levels" class="tab-panel" role="tabpanel">
+      <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:24px;">
+        <p style="font-size:0.95rem; color:var(--text); line-height:1.75;">
+          Technology use will grow as students grow, moving from guided exposure in younger grades to greater independence, responsibility, and creation in older grades.
+        </p>
+        <p style="font-size:0.95rem; color:var(--text); line-height:1.75;">
+          Students use technology when it strengthens learning, supports collaboration, improves communication, or helps them demonstrate understanding in meaningful ways.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Grade Band</th>
+              <th>Core Tools</th>
+              <th>What It Looks Like</th>
+              <th>Teacher Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="band-label">Pre-K - K</td>
+              <td>
+                <span class="tool-pill">OneNote (teacher-led)</span>
+                <span class="tool-pill">Flip (guided)</span>
+                <span class="tool-pill">Immersive Reader</span>
+              </td>
+              <td>Teacher projects content; students record short video responses; read-aloud support; digital portfolios managed by teacher</td>
+              <td>
+                <span class="focus-tag">Language Development</span>
+                <span class="focus-tag">Visual + Auditory Learning</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="band-label">1st - 2nd</td>
+              <td>
+                <span class="tool-pill">OneNote</span>
+                <span class="tool-pill">Flip</span>
+                <span class="tool-pill">Immersive Reader</span>
+                <span class="tool-pill">Teams (light)</span>
+              </td>
+              <td>Students record reading or responses; beginning typing and drawing in OneNote; teachers assign simple tasks digitally; translation support</td>
+              <td>
+                <span class="focus-tag">Foundational Digital Skills</span>
+                <span class="focus-tag">Differentiation</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="band-label">3rd - 5th</td>
+              <td>
+                <span class="tool-pill">Teams</span>
+                <span class="tool-pill">OneNote Class Notebook</span>
+                <span class="tool-pill">Word / PowerPoint</span>
+                <span class="tool-pill">Flip</span>
+                <span class="tool-pill">Forms</span>
+                <span class="tool-pill">Search Coach</span>
+              </td>
+              <td>Assignments submitted in Teams; students write, create slides, collaborate; quizzes with Forms; video reflections with Flip; guided research skills with Search Coach</td>
+              <td>
+                <span class="focus-tag">Organization + Workflow</span>
+                <span class="focus-tag">Collaboration Skills</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="band-label">6th - 8th</td>
+              <td>
+                <span class="tool-pill">Teams (full)</span>
+                <span class="tool-pill">OneNote</span>
+                <span class="tool-pill">Word / Excel / PPT</span>
+                <span class="tool-pill">Forms</span>
+                <span class="tool-pill">Reading Progress</span>
+                <span class="tool-pill">Reading Coach</span>
+                <span class="tool-pill">Search Coach</span>
+              </td>
+              <td>Full digital classroom workflow; group projects in Teams; data analysis with Excel; reading fluency tracking; peer collaboration; independent research with Search Coach</td>
+              <td>
+                <span class="focus-tag">Independence</span>
+                <span class="focus-tag">Academic Skill Building</span>
+                <span class="focus-tag">Data Use</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="band-label">9th - 12th</td>
+              <td>
+                <span class="tool-pill">Teams (advanced)</span>
+                <span class="tool-pill">Full Office Suite</span>
+                <span class="tool-pill">Copilot (AI)</span>
+                <span class="tool-pill">Forms</span>
+                <span class="tool-pill">Power BI (intro)</span>
+                <span class="tool-pill">Stream</span>
+                <span class="tool-pill">Search Coach</span>
+              </td>
+              <td>Research, writing, presentations; AI-supported brainstorming and editing; advanced collaboration; intro data dashboards; multimedia creation; evaluating sources and search strategies with Search Coach</td>
+              <td>
+                <span class="focus-tag">College &amp; Career Readiness</span>
+                <span class="focus-tag">Critical Thinking with AI</span>
+                <span class="focus-tag">Professional Workflows</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="summary-strip" style="margin-top:16px;">
+        <div class="strip-item">
+          <div class="strip-grade">PK - 2nd</div>
+          <div class="strip-label">Exposure + Expression</div>
+          <div class="strip-desc">Listen, speak, explore</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-grade">3rd - 5th</div>
+          <div class="strip-label">Structure + Creation</div>
+          <div class="strip-desc">Write, submit, collaborate</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-grade">6th - 8th</div>
+          <div class="strip-label">Independence + Organization</div>
+          <div class="strip-desc">Manage, analyze, improve</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-grade">9th - 12th</div>
+          <div class="strip-label">Mastery + Real-World</div>
+          <div class="strip-desc">Create, evaluate, innovate</div>
+        </div>
+      </div>
+      <h3 style="margin:32px 0 16px; color:var(--forest); font-size:1rem; font-weight:700;">Cross-Grade Tools (Used at Every Level, Differently)</h3>
+      <div class="scale-grid">
+        <div class="scale-row">
+          <span class="scale-tool">Teams</span>
+          <span class="scale-desc">Teacher-driven in PK → fully student-managed in high school</span>
+        </div>
+        <div class="scale-row">
+          <span class="scale-tool">OneNote</span>
+          <span class="scale-desc">Teacher display → student notebooks → full organization system</span>
+        </div>
+        <div class="scale-row">
+          <span class="scale-tool">Immersive Reader</span>
+          <span class="scale-desc">Read-aloud → fluency support → differentiation and accessibility</span>
+        </div>
+        <div class="scale-row">
+          <span class="scale-tool">Flip</span>
+          <span class="scale-desc">Simple video responses → academic discussions and reflections</span>
+        </div>
+        <div class="scale-row">
+          <span class="scale-tool">Forms</span>
+          <span class="scale-desc">Quick checks → quizzes → surveys and data collection</span>
+        </div>
+        <div class="scale-row">
+          <span class="scale-tool">Copilot (AI)</span>
+          <span class="scale-desc">Teacher tool (Teach function) → guided student use → independent use and critical evaluation in high school</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PROFESSIONAL DEVELOPMENT (TABBED) -->
+  <div id="learning-pathway" class="tab-section">
+    <div class="tab-section-header">
+      <h2>PROFESSIONAL DEVELOPMENT</h2>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-about" onclick="switchTab(event,'panel-about')">
+        <i class="fa-solid fa-circle-info"></i> About
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-contact" onclick="switchTab(event,'panel-contact')">
+        <i class="fa-solid fa-address-book"></i> Who to Contact
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-member" onclick="switchTab(event,'panel-member')">
+        <i class="fa-solid fa-user"></i> Step 1: Educator
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-learn" onclick="switchTab(event,'panel-learn')">
+        <i class="fa-solid fa-graduation-cap"></i> Step 2: Learn
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-explorer" onclick="switchTab(event,'panel-explorer')">
+        <i class="fa-solid fa-compass"></i> Step 3: Explorer
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-expert" onclick="switchTab(event,'panel-expert')">
+        <i class="fa-solid fa-star"></i> Step 4: Expert
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-fellow" onclick="switchTab(event,'panel-fellow')">
+        <i class="fa-solid fa-award"></i> Step 5: Fellow
+      </button>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="panel-about" class="tab-panel active" role="tabpanel">
+      <p style="font-size:0.95rem; color:var(--text); margin-bottom:24px; line-height:1.7;">
+        Microsoft Elevate for Educators is the home for educator professional learning, from foundational AI literacy
+        to expert-level certification. All staff can begin at any point and progress at their own pace.
+        Visit <a href="http://elevateforeducators.microsoft.com/" target="_blank" rel="noopener">elevateforeducators.microsoft.com</a> to get started.
+      </p>
+      <div class="resources-grid">
+        <div class="resource-card">
+          <div class="rc-icon"><i class="fa-solid fa-certificate"></i></div>
+          <h3>AI Literacy for Educators Credential</h3>
+          <p>Co-created by ISTE+ASCD and Microsoft. Equips educators with knowledge and practices to navigate AI in education.</p>
+          <span class="rc-tag">Credential</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Microsoft Learn Educator Center</h3>
+          <p>Interactive lessons on AI and teaching tools with customizable pathways aligned to your individual goals.</p>
+          <span class="rc-tag">Self-Paced</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-icon"><i class="fa-solid fa-robot"></i></div>
+          <h3>AI Skills Navigator</h3>
+          <p>AI-powered recommendations help you choose the right learning path for your role and skill level.</p>
+          <span class="rc-tag">Personalized</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+          <h3>Unlock AI for Special Education</h3>
+          <p>Time-saving strategies, accessible materials creation, and family communication tools for special education professionals.</p>
+          <span class="rc-tag">Course</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-icon"><i class="fa-solid fa-cubes"></i></div>
+          <h3>Learn AI with Minecraft Education</h3>
+          <p>Hands-on AI learning for students, educators, and families through guided Minecraft AI Foundations modules.</p>
+          <span class="rc-tag">Gamified</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-icon"><i class="fa-solid fa-earth-americas"></i></div>
+          <h3>Global Training Partners</h3>
+          <p>Partner-delivered professional development programs and Microsoft Education Events curated for educators and leaders.</p>
+          <span class="rc-tag">Live Training</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHO TO CONTACT -->
+    <div id="panel-contact" class="tab-panel" role="tabpanel">
       <div class="card-grid">
         <div class="card">
-          <h3>For Our School</h3>
+          <div class="contact-photo">Photo<br>Coming<br>Soon</div>
+          <div class="contact-role">CIO</div>
+          <h3><a href="mailto:ovalerio@wcsmiami.org">Omar Valerio</a></h3>
           <ul>
-            <li>Positions Westminster as a leader in educational innovation</li>
-            <li>Builds a culture of innovation, not just technology use</li>
-            <li>Provides access to exclusive Microsoft resources and training</li>
-            <li>Enables global collaboration with other innovative schools</li>
+            <li>Microsoft Related Questions</li>
+            <li><a href="mailto:ovalerio@wcsmiami.org">ovalerio@wcsmiami.org</a></li>
           </ul>
         </div>
         <div class="card">
-          <h3>For Our Students</h3>
+          <div class="contact-photo">Photo<br>Coming<br>Soon</div>
+          <div class="contact-role">Curriculum Director</div>
+          <h3><a href="mailto:lwalker@wcsmiami.org">Linda Walker</a></h3>
           <ul>
-            <li>Prepares students for a rapidly changing future</li>
-            <li>AI fluency and digital workforce readiness</li>
-            <li>Deeper engagement and improved achievement</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>For Our Staff</h3>
-          <ul>
-            <li>Strengthens and elevates teaching practices</li>
-            <li>Professional development at every level</li>
-            <li>Microsoft Elevate and innovation initiative access</li>
+            <li>Professional Development Questions</li>
+            <li><a href="mailto:lwalker@wcsmiami.org">lwalker@wcsmiami.org</a></li>
           </ul>
         </div>
       </div>
     </div>
 
-    <!-- HOW -->
-    <div id="panel-how" class="tab-panel" role="tabpanel">
-      <div class="card-grid">
-        <div class="card">
-          <h3>Digital Transformation Journey</h3>
+    <!-- EDUCATOR -->
+    <div id="panel-member" class="tab-panel" role="tabpanel">
+      <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+        <div class="card" style="flex:1; min-width:240px;">
+          <h3>About this Step</h3>
+          <p style="font-size:0.92rem; font-weight:700; color:var(--forest); margin:10px 0 8px;">Join the Microsoft Educator Community</p>
           <ul>
-            <li>Build a shared vision for teaching + learning with Microsoft tools</li>
-            <li>Implement across classrooms, grade levels, and systems</li>
-            <li>Demonstrate measurable impact on students and staff</li>
+            <li><a href="https://elevateforeducators.microsoft.com/SignUp" target="_blank" rel="noopener">Sign up</a> to start your journey on the Elevate for Educators community platform</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Microsoft Support</h3>
-          <ul>
-            <li>Professional development resources</li>
-            <li>Community connection with global Showcase Schools</li>
-            <li>Access to AI and innovation initiatives (Microsoft Elevate)</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>The Emphasis</h3>
-          <ul>
-            <li>Instructional change, not just tool adoption</li>
-            <li>Collaboration across staff, students, and leadership</li>
-            <li>An innovation mindset woven into school culture</li>
+        <div style="flex:0 0 auto; width:fit-content; background:var(--light-gold); border-radius:14px; padding:26px 24px; border-left:5px solid var(--gold); box-shadow:0 2px 10px rgba(185,151,91,0.15);">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <i class="fa-solid fa-star" style="color:var(--gold); font-size:1.1rem;"></i>
+            <h3 style="color:var(--forest); margin:0; font-size:1rem; white-space:nowrap;">Required for</h3>
+          </div>
+          <ul style="list-style:none; padding:0;">
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>All WCS Employees
+            </li>
           </ul>
         </div>
       </div>
     </div>
-  </div>
 
-
-  <!-- ── 4. STAFF LEVELS ────────────────────────── -->
-  <div class="section-title">
-    <span class="num">4</span>
-    <h2>Staff Participation Levels</h2>
-  </div>
-
-  <div class="levels">
-    <div class="level-card entry">
-      <h3><span class="level-dot"></span>Entry Level</h3>
-      <ul>
-        <li>Use Microsoft Teams for communication</li>
-        <li>Use OneNote for lesson organization</li>
-        <li>Complete basic Microsoft Learn trainings</li>
-        <li>Participate in collaborative teaching practices</li>
-      </ul>
-    </div>
-    <div class="level-card growing">
-      <h3><span class="level-dot"></span>Growing Level</h3>
-      <ul>
-        <li>Integrate digital tools into instruction</li>
-        <li>Use Assignments in Teams and Immersive Reader</li>
-        <li>Share ideas with colleagues</li>
-        <li>Begin documenting impact on student learning</li>
-      </ul>
-    </div>
-    <div class="level-card advanced">
-      <h3><span class="level-dot"></span>Advanced Level</h3>
-      <ul>
-        <li>Design innovative, tech-enhanced learning experiences</li>
-        <li>Use AI tools (Copilot) and data insights</li>
-        <li>Lead small group trainings or model lessons</li>
-        <li>Collaborate beyond the school community</li>
-      </ul>
-    </div>
-    <div class="level-card expert">
-      <h3><span class="level-dot"></span>Expert / MIE Pathway</h3>
-      <ul>
-        <li>Apply to become a Microsoft Innovative Educator Expert</li>
-        <li>Mentor other teachers across the school</li>
-        <li>Present at conferences and lead professional development</li>
-        <li>Drive school-wide innovation initiatives</li>
-      </ul>
-    </div>
-  </div>
-
-
-  <!-- ── 5. WHAT IT MEANS PER GROUP ────────────── -->
-  <div class="section-title">
-    <span class="num">5</span>
-    <h2>What It Means for Each Group</h2>
-  </div>
-
-  <div class="groups">
-    <div class="group-card">
-      <div class="group-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-      <h3>Teachers</h3>
-      <ul>
-        <li>Access to powerful tools and training</li>
-        <li>Opportunities for leadership and recognition</li>
-        <li>Support integrating AI and technology into instruction</li>
-      </ul>
-    </div>
-    <div class="group-card">
-      <div class="group-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-      <h3>Students</h3>
-      <ul>
-        <li>More engaging, personalized learning experiences</li>
-        <li>Digital literacy and collaboration skill development</li>
-        <li>Exposure to real-world tools used in modern careers</li>
-      </ul>
-    </div>
-    <div class="group-card">
-      <div class="group-icon"><i class="fa-solid fa-people-roof"></i></div>
-      <h3>Parents</h3>
-      <ul>
-        <li>Confidence their child receives future-focused education</li>
-        <li>Greater visibility into learning through Teams and portfolios</li>
-        <li>Students develop skills for college and the workforce</li>
-      </ul>
-    </div>
-    <div class="group-card">
-      <div class="group-icon"><i class="fa-solid fa-briefcase"></i></div>
-      <h3>Administration</h3>
-      <ul>
-        <li>Framework for school-wide innovation and productivity</li>
-        <li>Improved communication and data-informed decisions</li>
-        <li>Opportunity to network with global education leaders</li>
-      </ul>
-    </div>
-  </div>
-
-
-  <!-- ── 6. MAIN TOOLS ──────────────────────────── -->
-  <div class="section-title">
-    <span class="num">6</span>
-    <h2>Main Microsoft Tools Available</h2>
-  </div>
-
-  <div class="tools-grid">
-    <div class="tool-category">
-      <div class="cat-header">
-        <span class="cat-icon"><i class="fa-solid fa-book-open"></i></span>
-        <h3>Core Classroom Tools</h3>
+    <!-- LEARN -->
+    <div id="panel-learn" class="tab-panel" role="tabpanel">
+      <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+        <div class="card" style="flex:1; min-width:240px;">
+          <p style="font-size:0.92rem; font-weight:700; color:var(--forest); margin-bottom:8px;">Enroll in Microsoft Learn</p>
+          <ul>
+            <li><a href="https://learn.microsoft.com/en-us/" target="_blank" rel="noopener">Sign In</a> to create an account or sign in.</li>
+          </ul>
+          <h3 style="margin-top:16px;">About this Step</h3>
+          <ul>
+            <li>Browse suggested lessons and professional learning resources</li>
+            <li>Deepen your instructional practice with Microsoft tools</li>
+            <li>Choose modules aligned to your role and goals</li>
+          </ul>
+        </div>
+        <div style="flex:0 0 auto; width:fit-content; background:var(--light-gold); border-radius:14px; padding:26px 24px; border-left:5px solid var(--gold); box-shadow:0 2px 10px rgba(185,151,91,0.15);">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <i class="fa-solid fa-star" style="color:var(--gold); font-size:1.1rem;"></i>
+            <h3 style="color:var(--forest); margin:0; font-size:1rem; white-space:nowrap;">Required for</h3>
+          </div>
+          <ul style="list-style:none; padding:0;">
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>All WCS Employees
+            </li>
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>1 module a year
+            </li>
+          </ul>
+        </div>
       </div>
-      <ul>
-        <li><span class="tool-name">Microsoft Teams (Education)</span> – communication, assignments, class hub</li>
-        <li><span class="tool-name">OneNote Class Notebook</span> – digital notebooks and organization</li>
-        <li><span class="tool-name">Word / Excel / PowerPoint</span> – content creation and analysis</li>
-      </ul>
     </div>
-    <div class="tool-category">
-      <div class="cat-header">
-        <span class="cat-icon"><i class="fa-solid fa-brain"></i></span>
-        <h3>Learning &amp; Accessibility</h3>
+
+    <!-- EXPLORER -->
+    <div id="panel-explorer" class="tab-panel" role="tabpanel">
+      <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+        <div class="card" style="flex:1; min-width:240px;">
+          <h3>About this Step</h3>
+          <ul>
+            <li>Complete foundational learning in the Microsoft Educator Center</li>
+            <li>Build AI literacy and integrate tools into your classroom</li>
+            <li>Earn the Microsoft Certified Educator credential</li>
+          </ul>
+        </div>
+        <div style="flex:0 0 auto; width:fit-content; background:var(--light-gold); border-radius:14px; padding:26px 24px; border-left:5px solid var(--gold); box-shadow:0 2px 10px rgba(185,151,91,0.15);">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <i class="fa-solid fa-star" style="color:var(--gold); font-size:1.1rem;"></i>
+            <h3 style="color:var(--forest); margin:0; font-size:1rem; white-space:nowrap;">Required for</h3>
+          </div>
+          <ul style="list-style:none; padding:0;">
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>All WCS Employees
+            </li>
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>By the end of the 2026-2027 school year
+            </li>
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>To be renewed annually
+            </li>
+          </ul>
+        </div>
       </div>
-      <ul>
-        <li><span class="tool-name">Immersive Reader</span> – supports diverse learners</li>
-        <li><span class="tool-name">Reading Progress</span> – literacy and fluency development</li>
-        <li><span class="tool-name">Learning Accelerators</span> – skill-building at every level</li>
-        <li><span class="tool-name">Translator</span> – multilingual learning support</li>
-      </ul>
     </div>
-    <div class="tool-category">
-      <div class="cat-header">
-        <span class="cat-icon"><i class="fa-solid fa-photo-film"></i></span>
-        <h3>Engagement &amp; Creativity</h3>
+
+    <!-- EXPERT -->
+    <div id="panel-expert" class="tab-panel" role="tabpanel">
+      <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+        <div class="card" style="flex:1; min-width:240px;">
+          <h3>About this Step</h3>
+          <ul>
+            <li>Lead innovation and mentor colleagues</li>
+            <li>Model lessons using Microsoft tools effectively</li>
+            <li>Earn Microsoft Innovative Educator (MIE) Expert recognition</li>
+          </ul>
+        </div>
+        <div style="flex:0 0 auto; width:fit-content; background:var(--light-gold); border-radius:14px; padding:26px 24px; border-left:5px solid var(--gold); box-shadow:0 2px 10px rgba(185,151,91,0.15);">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <i class="fa-solid fa-star" style="color:var(--gold); font-size:1.1rem;"></i>
+            <h3 style="color:var(--forest); margin:0; font-size:1rem; white-space:nowrap;">Required for</h3>
+          </div>
+          <ul style="list-style:none; padding:0;">
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>All Admin and AI Cohort Members
+            </li>
+          </ul>
+        </div>
       </div>
-      <ul>
-        <li><span class="tool-name">Flip</span> – video discussion and student voice</li>
-        <li><span class="tool-name">Minecraft Education</span> – creative, immersive learning</li>
-        <li><span class="tool-name">Sway</span> – storytelling and presentations</li>
-      </ul>
     </div>
-    <div class="tool-category">
-      <div class="cat-header">
-        <span class="cat-icon"><i class="fa-solid fa-robot"></i></span>
-        <h3>AI &amp; Future-Focused</h3>
+
+    <!-- FELLOW -->
+    <div id="panel-fellow" class="tab-panel" role="tabpanel">
+      <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+        <div class="card" style="flex:1; min-width:240px;">
+          <h3>About this Step</h3>
+          <ul>
+            <li>Shape the future of education at a global level</li>
+            <li>Present at Microsoft events and conferences</li>
+            <li>Drive system-wide transformation and innovation</li>
+          </ul>
+        </div>
+        <div style="flex:0 0 auto; width:fit-content; background:var(--light-gold); border-radius:14px; padding:26px 24px; border-left:5px solid var(--gold); box-shadow:0 2px 10px rgba(185,151,91,0.15);">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <i class="fa-solid fa-star" style="color:var(--gold); font-size:1.1rem;"></i>
+            <h3 style="color:var(--forest); margin:0; font-size:1rem; white-space:nowrap;">Recognition</h3>
+          </div>
+          <ul style="list-style:none; padding:0;">
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>Microsoft Innovative Educator Fellow designation
+            </li>
+            <li style="padding:4px 0 4px 18px; position:relative; font-size:0.9rem; color:var(--text); white-space:nowrap;">
+              <span style="position:absolute; left:0; color:var(--gold);">▸</span>Aspirational pathway open to all staff
+            </li>
+          </ul>
+        </div>
       </div>
-      <ul>
-        <li><span class="tool-name">Microsoft Copilot (AI)</span> – lesson planning, feedback, ideation</li>
-        <li><span class="tool-name">Insights / Analytics</span> – track engagement and progress</li>
-      </ul>
     </div>
-    <div class="tool-category">
-      <div class="cat-header">
-        <span class="cat-icon"><i class="fa-solid fa-school"></i></span>
-        <h3>Schoolwide Tools</h3>
-      </div>
-      <ul>
-        <li><span class="tool-name">Teams for Staff &amp; PLCs</span> – staff collaboration</li>
-        <li><span class="tool-name">SharePoint</span> – document management and intranet</li>
-        <li><span class="tool-name">Forms</span> – surveys and assessments</li>
-      </ul>
-    </div>
+
   </div>
 
 
-  <!-- ── 7. GRADE BAND TABLE ────────────────────── -->
-  <div class="section-title">
-    <span class="num">7</span>
-    <h2>Microsoft Tools by Grade Band (PK–12)</h2>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Grade Band</th>
-          <th>Core Tools</th>
-          <th>What It Looks Like</th>
-          <th>Teacher Focus</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="band-label">Pre-K – K</td>
-          <td>
-            <span class="tool-pill">OneNote (teacher-led)</span>
-            <span class="tool-pill">Flip (guided)</span>
-            <span class="tool-pill">Immersive Reader</span>
-          </td>
-          <td>Teacher projects content; students record short video responses; read-aloud support; digital portfolios managed by teacher</td>
-          <td>
-            <span class="focus-tag">Language Development</span>
-            <span class="focus-tag">Visual + Auditory Learning</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="band-label">1st – 2nd</td>
-          <td>
-            <span class="tool-pill">OneNote</span>
-            <span class="tool-pill">Flip</span>
-            <span class="tool-pill">Immersive Reader</span>
-            <span class="tool-pill">Teams (light)</span>
-          </td>
-          <td>Students record reading or responses; beginning typing and drawing in OneNote; teachers assign simple tasks digitally; translation support</td>
-          <td>
-            <span class="focus-tag">Foundational Digital Skills</span>
-            <span class="focus-tag">Differentiation</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="band-label">3rd – 5th</td>
-          <td>
-            <span class="tool-pill">Teams</span>
-            <span class="tool-pill">OneNote Class Notebook</span>
-            <span class="tool-pill">Word / PowerPoint</span>
-            <span class="tool-pill">Flip</span>
-            <span class="tool-pill">Forms</span>
-          </td>
-          <td>Assignments submitted in Teams; students write, create slides, collaborate; quizzes with Forms; video reflections with Flip</td>
-          <td>
-            <span class="focus-tag">Organization + Workflow</span>
-            <span class="focus-tag">Collaboration Skills</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="band-label">6th – 8th</td>
-          <td>
-            <span class="tool-pill">Teams (full)</span>
-            <span class="tool-pill">OneNote</span>
-            <span class="tool-pill">Word / Excel / PPT</span>
-            <span class="tool-pill">Forms</span>
-            <span class="tool-pill">Reading Progress</span>
-          </td>
-          <td>Full digital classroom workflow; group projects in Teams; data analysis with Excel; reading fluency tracking; peer collaboration</td>
-          <td>
-            <span class="focus-tag">Independence</span>
-            <span class="focus-tag">Academic Skill Building</span>
-            <span class="focus-tag">Data Use</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="band-label">9th – 12th</td>
-          <td>
-            <span class="tool-pill">Teams (advanced)</span>
-            <span class="tool-pill">Full Office Suite</span>
-            <span class="tool-pill">Copilot (AI)</span>
-            <span class="tool-pill">Forms</span>
-            <span class="tool-pill">Power BI (intro)</span>
-            <span class="tool-pill">Stream</span>
-          </td>
-          <td>Research, writing, presentations; AI-supported brainstorming and editing; advanced collaboration; intro data dashboards; multimedia creation</td>
-          <td>
-            <span class="focus-tag">College &amp; Career Readiness</span>
-            <span class="focus-tag">Critical Thinking with AI</span>
-            <span class="focus-tag">Professional Workflows</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Summary strip -->
-  <div class="summary-strip">
-    <div class="strip-item">
-      <div class="strip-grade">PK – 2nd</div>
-      <div class="strip-label">Exposure + Expression</div>
-      <div class="strip-desc">Listen, speak, explore</div>
-    </div>
-    <div class="strip-item">
-      <div class="strip-grade">3rd – 5th</div>
-      <div class="strip-label">Structure + Creation</div>
-      <div class="strip-desc">Write, submit, collaborate</div>
-    </div>
-    <div class="strip-item">
-      <div class="strip-grade">6th – 8th</div>
-      <div class="strip-label">Independence + Organization</div>
-      <div class="strip-desc">Manage, analyze, improve</div>
-    </div>
-    <div class="strip-item">
-      <div class="strip-grade">9th – 12th</div>
-      <div class="strip-label">Mastery + Real-World</div>
-      <div class="strip-desc">Create, evaluate, innovate</div>
-    </div>
-  </div>
-
-  <!-- Cross-grade tools -->
-  <h3 style="margin: 32px 0 16px; color: var(--forest); font-size: 1rem; font-weight: 700;">Cross-Grade Tools (Used at Every Level, Differently)</h3>
-  <div class="scale-grid">
-    <div class="scale-row">
-      <span class="scale-tool">Teams</span>
-      <span class="scale-desc">Teacher-driven in PK → fully student-managed in high school</span>
-    </div>
-    <div class="scale-row">
-      <span class="scale-tool">OneNote</span>
-      <span class="scale-desc">Teacher display → student notebooks → full organization system</span>
-    </div>
-    <div class="scale-row">
-      <span class="scale-tool">Immersive Reader</span>
-      <span class="scale-desc">Read-aloud → fluency support → differentiation and accessibility</span>
-    </div>
-    <div class="scale-row">
-      <span class="scale-tool">Flip</span>
-      <span class="scale-desc">Simple video responses → academic discussions and reflections</span>
-    </div>
-    <div class="scale-row">
-      <span class="scale-tool">Forms</span>
-      <span class="scale-desc">Quick checks → quizzes → surveys and data collection</span>
-    </div>
-    <div class="scale-row">
-      <span class="scale-tool">Copilot (AI)</span>
-      <span class="scale-desc">Teacher tool → guided student use → independent use in high school</span>
-    </div>
-  </div>
-
-
-  <!-- ── 8. LEARNING PATHWAY ──────────────────── -->
-  <div class="section-title">
-    <span class="num">8</span>
-    <h2>Start Your Journey: Microsoft Elevate for Educators</h2>
-  </div>
-
-  <div class="pathway-intro">
-    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-    <p>
-      Microsoft Elevate for Educators is the home for educator professional learning, from foundational AI literacy
-      to expert-level certification. All staff can begin at any point and progress at their own pace.
-      Visit <a href="http://elevateforeducators.microsoft.com/" target="_blank" rel="noopener">elevateforeducators.microsoft.com</a> to get started.
-    </p>
-  </div>
-
-  <!-- Status journey -->
-  <div class="journey-track">
-    <div class="journey-step member">
-      <div class="step-num">Step 1</div>
-      <div class="step-icon"><i class="fa-solid fa-user"></i></div>
-      <div class="step-title">Member</div>
-      <div class="step-desc">Join the community. Access resources, events, and the Microsoft Educator Center.</div>
-    </div>
-    <div class="journey-step explorer">
-      <div class="step-num">Step 2</div>
-      <div class="step-icon"><i class="fa-solid fa-compass"></i></div>
-      <div class="step-title">Explorer</div>
-      <div class="step-desc">Complete foundational learning. Build AI literacy and integrate tools into your classroom.</div>
-    </div>
-    <div class="journey-step expert">
-      <div class="step-num">Step 3</div>
-      <div class="step-icon"><i class="fa-solid fa-star"></i></div>
-      <div class="step-title">Expert</div>
-      <div class="step-desc">Lead innovation. Mentor colleagues, model lessons, and earn MIE Expert recognition.</div>
-    </div>
-    <div class="journey-step fellow">
-      <div class="step-num">Step 4</div>
-      <div class="step-icon"><i class="fa-solid fa-award"></i></div>
-      <div class="step-title">Fellow</div>
-      <div class="step-desc">Shape the future of education. Present globally and drive system-wide transformation.</div>
-    </div>
-  </div>
-
-  <!-- Learning resources -->
-  <div class="resources-grid">
-    <div class="resource-card">
-      <div class="rc-icon"><i class="fa-solid fa-certificate"></i></div>
-      <h3>AI Literacy for Educators Credential</h3>
-      <p>Co-created by ISTE+ASCD and Microsoft. Equips educators with knowledge and practices to navigate AI in education.</p>
-      <span class="rc-tag">Credential</span>
-    </div>
-    <div class="resource-card">
-      <div class="rc-icon"><i class="fa-solid fa-laptop-code"></i></div>
-      <h3>Microsoft Learn Educator Center</h3>
-      <p>Interactive lessons on AI and teaching tools with customizable pathways aligned to your individual goals.</p>
-      <span class="rc-tag">Self-Paced</span>
-    </div>
-    <div class="resource-card">
-      <div class="rc-icon"><i class="fa-solid fa-robot"></i></div>
-      <h3>AI Skills Navigator</h3>
-      <p>AI-powered recommendations help you choose the right learning path for your role and skill level.</p>
-      <span class="rc-tag">Personalized</span>
-    </div>
-    <div class="resource-card">
-      <div class="rc-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
-      <h3>Unlock AI for Special Education</h3>
-      <p>Time-saving strategies, accessible materials creation, and family communication tools for special education professionals.</p>
-      <span class="rc-tag">Course</span>
-    </div>
-    <div class="resource-card">
-      <div class="rc-icon"><i class="fa-solid fa-cubes"></i></div>
-      <h3>Learn AI with Minecraft Education</h3>
-      <p>Hands-on AI learning for students, educators, and families through guided Minecraft AI Foundations modules.</p>
-      <span class="rc-tag">Gamified</span>
-    </div>
-    <div class="resource-card">
-      <div class="rc-icon"><i class="fa-solid fa-earth-americas"></i></div>
-      <h3>Global Training Partners</h3>
-      <p>Partner-delivered professional development programs and Microsoft Education Events curated for educators and leaders.</p>
-      <span class="rc-tag">Live Training</span>
-    </div>
-  </div>
 
 
   <!-- ── CLOSING CALLOUT ────────────────────────── -->
@@ -1371,7 +1716,7 @@
      FOOTER
 ════════════════════════════════════════════════ -->
 <footer>
-  <strong>Westminster Christian School</strong> &nbsp;·&nbsp; Microsoft Showcase School &nbsp;·&nbsp; PK–12
+  <strong>Westminster Christian School</strong> &nbsp;·&nbsp; Microsoft Showcase School &nbsp;·&nbsp; PK-12
 </footer>
 
 <script>
